@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title data-i18n="doc_title">Encuesta de Satisfacción | Fundación y Casa Museo Felisa Rincón de Gautier</title>
+  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no,url=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-red: #C8102E;
+      --brand-red-deep: #A50D26;
+      --brand-blue: #3E7CB1;
+      --brand-blue-deep: #2F608C;
+      --brand-lavender: #B9A4C9;
+      --brand-lavender-soft: #E7DCEE;
+
+      --bg: #f7f2ec;
+      --surface: #fffdfa;
+      --surface-2: #f6efe7;
+      --surface-3: #ece4dc;
+      --text: #241b20;
+      --muted: #5f5551;
+      --border: #ddd1c6;
+      --divider: #ece2d7;
+
+      --primary: var(--brand-red);
+      --primary-hover: var(--brand-red-deep);
+      --primary-soft: #fbe6ea;
+      --secondary-soft: #eaf1f8;
+
+      --focus: var(--brand-blue-deep);
+      --success: #44603d;
+      --error: #a50d26;
+      --error-soft: #fbe6ea;
+      --info: #eef3f8;
+      --info-border: rgba(62, 124, 177, 0.22);
+
+      --shadow-sm: 0 1px 2px rgba(32, 22, 20, 0.05);
+      --shadow-md: 0 12px 30px rgba(32, 22, 20, 0.08);
+      --shadow-lg: 0 24px 60px rgba(32, 22, 20, 0.12);
+      --radius-sm: .5rem;
+      --radius-md: .9rem;
+      --radius-lg: 1.25rem;
+      --radius-xl: 1.75rem;
+      --space-1: .25rem;
+      --space-2: .5rem;
+      --space-3: .75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-7: 1.75rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --font-body: 'Source Sans 3', Arial, sans-serif;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --transition: 180ms cubic-bezier(.16,1,.3,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(62,124,177,.10), transparent 36%),
+        radial-gradient(circle at 92% 8%, rgba(200,16,46,.08), transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(185,164,201,.14), transparent 44%),
+        linear-gradient(180deg, #faf5ef 0%, var(--bg) 100%);
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    button, input, textarea { font: inherit; }
+    button {
+      cursor: pointer;
+      border: 0;
+      transition: background var(--transition), box-shadow var(--transition), border-color var(--transition), opacity var(--transition), transform var(--transition);
+    }
+    button:active { transform: translateY(1px); }
+    input, textarea {
+      width: 100%;
+      min-height: 3.5rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #fffdfb;
+      color: var(--text);
+    }
+    textarea { min-height: 9rem; resize: vertical; }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--focus);
+      box-shadow: 0 0 0 4px rgba(62,124,177,.18);
+    }
+    :focus-visible {
+      outline: 3px solid rgba(62,124,177,.26);
+      outline-offset: 3px;
+    }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      line-height: 1.1;
+      color: var(--text);
+    }
+    h1 { font-size: clamp(1.85rem, 1.5rem + 2vw, 2.75rem); }
+    h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+    h3 { font-size: 1.25rem; }
+    p, li, small { color: var(--muted); }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    legend { padding: 0; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .app {
+      width: min(100%, 52rem);
+      margin: 0 auto;
+      padding: max(var(--space-4), env(safe-area-inset-top)) var(--space-3) max(var(--space-4), env(safe-area-inset-bottom));
+    }
+    .shell {
+      min-height: calc(100dvh - 1.5rem);
+      overflow: hidden;
+      border: 1px solid rgba(43,35,33,.08);
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      box-shadow: 0 20px 48px rgba(32,22,20,.08);
+    }
+    .topbar {
+      position: relative;
+      padding: var(--space-6) var(--space-4) var(--space-5);
+      border-bottom: 1px solid var(--divider);
+      background: linear-gradient(180deg, rgba(62,124,177,.05), rgba(200,16,46,.02)), var(--surface-2);
+    }
+    .topbar::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: linear-gradient(90deg,
+        var(--brand-blue) 0%,
+        var(--brand-red) 40%,
+        var(--brand-lavender) 75%,
+        var(--brand-blue) 100%);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 3.25rem;
+      height: 3.25rem;
+      padding: .35rem;
+      border: 1px solid rgba(62,124,177,.18);
+      border-radius: .9rem;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .brand-subtitle {
+      margin-top: .15rem;
+      font-size: .8rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .progress-wrap {
+      display: none;
+      gap: var(--space-2);
+      padding: var(--space-4);
+      border: 1px solid rgba(62,124,177,.14);
+      border-radius: var(--radius-lg);
+      background: rgba(255,252,249,.92);
+      box-shadow: var(--shadow-sm);
+    }
+    .progress-wrap.active { display: grid; }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .progress-bar {
+      width: 100%;
+      height: .7rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8dfd5;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--brand-blue), var(--brand-red));
+      transition: width 240ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .screen { display: none; padding: var(--space-6) var(--space-4) var(--space-8); }
+    .screen.active { display: block; }
+    .hero, .panel, .fields, .field, .step-header, .options, .summary-grid { display: grid; }
+    .hero { gap: var(--space-6); padding-block: var(--space-4); }
+    .panel {
+      gap: var(--space-4);
+      padding: var(--space-7);
+      border: 1px solid rgba(43,35,33,.08);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(250,246,241,.96));
+      box-shadow: var(--shadow-md);
+    }
+
+    /* === Welcome cover === */
+    .welcome {
+      gap: var(--space-5);
+      padding: var(--space-8) var(--space-6);
+      text-align: center;
+      border: 1px solid rgba(43,35,33,.08);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(185,164,201,.18), transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, #fbf5ee 100%);
+      box-shadow: var(--shadow-md);
+    }
+    .welcome-logo {
+      margin: 0 auto var(--space-2);
+      width: min(78%, 18rem);
+    }
+    .welcome-logo img { width: 100%; height: auto; }
+    .welcome-eyebrow {
+      display: inline-flex;
+      align-self: center;
+      padding: .35rem .8rem;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--brand-blue-deep);
+      background: var(--secondary-soft);
+      border: 1px solid rgba(62,124,177,.2);
+      border-radius: 999px;
+    }
+    .welcome-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.7rem, 1.3rem + 2vw, 2.3rem);
+      line-height: 1.12;
+      color: var(--text);
+    }
+    .welcome-intro {
+      max-width: 34rem;
+      margin: 0 auto;
+      font-size: 1.02rem;
+      color: #433936;
+      line-height: 1.6;
+    }
+    .welcome-meta {
+      display: inline-flex;
+      align-self: center;
+      align-items: center;
+      gap: .5rem;
+      padding: .55rem 1rem;
+      font-size: .92rem;
+      font-weight: 600;
+      color: var(--brand-blue-deep);
+      background: #fff;
+      border: 1px solid rgba(62,124,177,.2);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+    .welcome-meta svg { color: var(--brand-blue); }
+
+    /* === Language selector === */
+    .lang-group {
+      display: grid;
+      gap: .5rem;
+      max-width: 22rem;
+      margin: 0 auto;
+    }
+    .lang-label {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .lang-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .35rem;
+      padding: .35rem;
+      border: 1px solid rgba(62,124,177,.22);
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .lang-btn {
+      position: relative;
+      min-height: 2.6rem;
+      padding: .55rem .75rem;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: .95rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .lang-btn:hover { color: var(--text); background: rgba(62,124,177,.06); }
+    .lang-btn[aria-pressed="true"] {
+      background: linear-gradient(180deg, var(--brand-blue) 0%, var(--brand-blue-deep) 100%);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(62,124,177,.28);
+    }
+    .lang-btn[aria-pressed="true"]:hover {
+      background: linear-gradient(180deg, var(--brand-blue-deep) 0%, #234e74 100%);
+      color: #fff;
+    }
+
+    .welcome-actions {
+      display: grid;
+      gap: var(--space-3);
+      margin-top: var(--space-2);
+    }
+    .consent-inline {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      max-width: 34rem;
+      margin: 0 auto;
+      padding: .25rem .5rem 0;
+      font-size: .85rem;
+      line-height: 1.45;
+      color: var(--muted);
+      text-align: left;
+    }
+    .consent-inline input[type="checkbox"] {
+      flex-shrink: 0;
+      width: 1.1rem;
+      height: 1.1rem;
+      min-height: 0;
+      margin: .2rem 0 0;
+      padding: 0;
+      accent-color: var(--brand-red);
+      cursor: pointer;
+    }
+    .consent-inline label { cursor: pointer; }
+    .consent-inline[aria-invalid="true"] { color: var(--error); }
+
+    .step-header {
+      gap: var(--space-2);
+      margin-bottom: var(--space-7);
+      padding-bottom: var(--space-5);
+      border-bottom: 1px solid var(--divider);
+    }
+    .step-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: .42rem .84rem;
+      border: 1px solid rgba(200,16,46,.18);
+      border-radius: 999px;
+      background: var(--primary-soft);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--brand-red-deep);
+    }
+    .fields { gap: var(--space-6); }
+    .field {
+      gap: var(--space-4);
+      padding: var(--space-5);
+      border: 1px solid rgba(43,35,33,.06);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, #fefcf9 0%, var(--surface-2) 100%);
+    }
+
+    /* === Question legend with fan icon + number + text === */
+    .q-legend {
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      align-items: start;
+      column-gap: .55rem;
+      row-gap: .15rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .q-icon {
+      grid-row: 1 / span 2;
+      display: inline-grid;
+      place-items: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      padding: .25rem;
+      border-radius: .8rem;
+      background: linear-gradient(180deg, #fff 0%, #f6eef8 100%);
+      border: 1px solid rgba(185,164,201,.45);
+      box-shadow: var(--shadow-sm);
+      overflow: visible;
+    }
+    .q-icon .fan-icon { width: 100%; height: 100%; display: block; }
+
+    /* === Fan animations ===
+       The fan SVG marks its animated portion as `.fan-body` with the pivot
+       at the bottom (handle). Animations transform that group only; the
+       handle below stays put. Three intensities are offered:
+         .fan-spin     -> continuous slow rotation (decorative, hero only)
+         .fan-sway     -> gentle oscillation (-6deg .. 6deg), feels alive
+         .fan-sway-soft-> very subtle sway for thank-you screen
+       Each `.fan-body` already has transform="translate(32 50)" baked in by
+       the SVG, so the animation composes a rotation around the pivot point
+       (which IS the translate origin since we rotate the group itself). */
+
+    @keyframes fanSway {
+      0%   { transform: translate(32px, 50px) rotate(-6deg); }
+      50%  { transform: translate(32px, 50px) rotate(6deg);  }
+      100% { transform: translate(32px, 50px) rotate(-6deg); }
+    }
+    @keyframes fanSwaySoft {
+      0%   { transform: translate(32px, 50px) rotate(-3deg); }
+      50%  { transform: translate(32px, 50px) rotate(3deg);  }
+      100% { transform: translate(32px, 50px) rotate(-3deg); }
+    }
+    @keyframes fanSpin {
+      from { transform: translate(32px, 50px) rotate(0deg);   }
+      to   { transform: translate(32px, 50px) rotate(360deg); }
+    }
+
+    .fan-sway .fan-body {
+      transform-origin: 32px 50px;
+      transform-box: fill-box;
+      animation: fanSway 3.2s ease-in-out infinite;
+      will-change: transform;
+    }
+    .fan-sway-soft .fan-body {
+      transform-origin: 32px 50px;
+      transform-box: fill-box;
+      animation: fanSwaySoft 4s ease-in-out infinite;
+      will-change: transform;
+    }
+    .fan-spin .fan-body {
+      transform-origin: 32px 50px;
+      transform-box: fill-box;
+      animation: fanSpin 2.2s linear infinite;
+      will-change: transform;
+    }
+
+    /* Inline question icons get a very subtle ambient sway only when their
+       fieldset is hovered/focused — keeps the page calm by default. */
+    .field:hover .q-icon .fan-body,
+    .field:focus-within .q-icon .fan-body {
+      transform-origin: 32px 50px;
+      transform-box: fill-box;
+      animation: fanSwaySoft 3.5s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fan-sway .fan-body,
+      .fan-sway-soft .fan-body,
+      .fan-spin .fan-body,
+      .field:hover .q-icon .fan-body,
+      .field:focus-within .q-icon .fan-body {
+        animation: none !important;
+      }
+    }
+
+    /* Decorative hero fan (welcome and thank-you) */
+    .fan-decor {
+      width: clamp(6rem, 22vw, 8.5rem);
+      height: auto;
+      margin: 0 auto;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(62,124,177,.18));
+    }
+    .q-num {
+      align-self: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--brand-red-deep);
+    }
+    .q-text {
+      align-self: center;
+      grid-column: 3 / 4;
+      padding-top: .05rem;
+    }
+    .q-legend .required {
+      grid-column: 3 / 4;
+      grid-row: 2;
+      justify-self: start;
+      font-size: .82rem;
+      color: var(--error);
+    }
+    .q-legend .hint {
+      grid-column: 3 / 4;
+      grid-row: 2;
+      justify-self: start;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .hint, .field-help {
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    /* === Options (radio cards) === */
+    .options { gap: .55rem; }
+    .option { position: relative; }
+    .option input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      margin: 0;
+      padding: 0;
+    }
+    .option label {
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      align-items: center;
+      column-gap: .65rem;
+      width: 100%;
+      min-height: 3.4rem;
+      padding: .85rem 1rem;
+      border: 1.5px solid rgba(62,124,177,.18);
+      border-radius: var(--radius-md);
+      background: #fffdfa;
+      color: var(--text);
+      font-weight: 600;
+      line-height: 1.3;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition:
+        background var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition),
+        color var(--transition);
+    }
+
+    /* Custom radio bullet, sits tight against text */
+    .opt-bullet {
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 1.8px solid #b1a59d;
+      border-radius: 999px;
+      background: #fffdfa;
+      transition:
+        border-color var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+    }
+    .opt-num {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--brand-blue-deep);
+      min-width: 1ch;
+    }
+    .opt-label { font-weight: 600; }
+
+    /* Hover */
+    .option label:hover {
+      border-color: rgba(62,124,177,.42);
+      background: #fdfaf5;
+      box-shadow: 0 4px 12px rgba(32,22,20,.06);
+      transform: translateY(-1px);
+    }
+    .option label:hover .opt-bullet {
+      border-color: var(--brand-blue);
+    }
+
+    /* Focus (keyboard) */
+    .option input:focus-visible + label {
+      outline: 3px solid rgba(62,124,177,.32);
+      outline-offset: 3px;
+    }
+
+    /* Active press */
+    .option label:active { transform: translateY(0); }
+
+    /* Selected */
+    .option input:checked + label {
+      border-color: var(--brand-red);
+      background: linear-gradient(180deg, #fff5f7 0%, #fbe2e7 100%);
+      box-shadow:
+        0 0 0 3px rgba(200,16,46,.14),
+        0 6px 14px rgba(200,16,46,.12);
+      color: var(--text);
+    }
+    .option input:checked + label .opt-bullet {
+      border-color: var(--brand-red);
+      background:
+        radial-gradient(circle at center, #fffdfa 0 35%, var(--brand-red) 38% 100%);
+      box-shadow: inset 0 0 0 1.5px var(--brand-red);
+    }
+    .option input:checked + label .opt-num {
+      color: var(--brand-red-deep);
+    }
+
+    /* Choice fields (q15+) hide the leading number column */
+    .choice-field .opt-num { display: none; }
+    .choice-field .option label {
+      grid-template-columns: auto 1fr;
+    }
+
+    /* Text fields */
+    .text-field { gap: var(--space-3); }
+    .text-field .q-legend { font-size: 1rem; }
+
+    .status-box, .error-box {
+      display: none;
+      margin-top: var(--space-5);
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      font-size: .95rem;
+      line-height: 1.55;
+    }
+    .status-box.active, .error-box.active { display: block; }
+    .status-box {
+      border: 1px solid var(--info-border);
+      background: var(--info);
+      color: #2f608c;
+    }
+    .error-box {
+      border: 1px solid rgba(200,16,46,.24);
+      background: var(--error-soft);
+      color: #7a0c1d;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: var(--space-3);
+      margin-top: var(--space-8);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--divider);
+    }
+    .btn {
+      width: 100%;
+      min-height: 3.8rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, #d6203a 0%, var(--brand-red) 55%, var(--brand-red-deep) 100%);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(200,16,46,.22), var(--shadow-sm);
+      letter-spacing: .01em;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #c51830 0%, var(--brand-red-deep) 100%);
+      box-shadow: 0 8px 18px rgba(200,16,46,.28);
+    }
+    .btn-secondary {
+      background: linear-gradient(180deg, #fffdfb 0%, #f4ebe0 100%);
+      color: var(--text);
+      border: 1px solid rgba(62,124,177,.22);
+    }
+    .btn-secondary:hover {
+      background: var(--secondary-soft);
+      border-color: rgba(62,124,177,.32);
+    }
+    .btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+    .success-icon {
+      display: grid;
+      place-items: center;
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(68,96,61,.16);
+      background: #f2f6ef;
+      color: var(--success);
+    }
+
+    /* === Thank-you template === */
+    .thanks {
+      display: grid;
+      gap: var(--space-4);
+      padding: var(--space-8) var(--space-6);
+      text-align: center;
+      border: 1px solid rgba(43,35,33,.08);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(185,164,201,.20), transparent 60%),
+        radial-gradient(circle at 50% 110%, rgba(62,124,177,.10), transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, #fbf5ee 100%);
+      box-shadow: var(--shadow-lg);
+    }
+    .thanks-confirm {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      align-self: center;
+      padding: .4rem .85rem .4rem .5rem;
+      border: 1px solid rgba(68,96,61,.18);
+      border-radius: 999px;
+      background: #f2f6ef;
+      color: var(--success);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .thanks-confirm .success-icon {
+      width: 1.6rem;
+      height: 1.6rem;
+      border: 0;
+      background: transparent;
+    }
+    .thanks-confirm .success-icon svg { width: 1.1rem; height: 1.1rem; }
+    .thanks-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.7rem, 1.3rem + 2vw, 2.3rem);
+      line-height: 1.15;
+      color: var(--text);
+      margin-top: .25rem;
+    }
+    .thanks-museum-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.25;
+      color: var(--brand-blue-deep);
+      letter-spacing: .01em;
+    }
+    .thanks-msg-visit,
+    .thanks-msg-recorded {
+      max-width: 34rem;
+      margin: 0 auto;
+      font-size: 1rem;
+      color: #433936;
+      line-height: 1.6;
+    }
+    .thanks-msg-recorded {
+      font-size: .92rem;
+      color: var(--muted);
+    }
+    .thanks-actions {
+      display: grid;
+      gap: var(--space-3);
+      margin-top: var(--space-3);
+    }
+    .thanks .summary-grid {
+      gap: var(--space-3);
+      margin-top: var(--space-2);
+      text-align: left;
+    }
+    @media (min-width: 720px) {
+      .thanks-actions .btn { width: auto; min-width: 16rem; justify-self: center; }
+    }
+    .summary-grid { gap: var(--space-3); }
+    .summary-item {
+      padding: var(--space-4);
+      border: 1px solid rgba(43,35,33,.08);
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+    }
+    .summary-item small {
+      display: block;
+      margin-bottom: .25rem;
+      font-weight: 700;
+      color: var(--brand-blue-deep);
+    }
+    .hidden { display: none !important; }
+
+    @media (min-width: 480px) {
+      .app { padding: var(--space-5); }
+      .topbar { padding: var(--space-7) var(--space-6) var(--space-6); }
+      .screen { padding: var(--space-7) var(--space-6) var(--space-8); }
+      .welcome { padding: var(--space-10) var(--space-7); }
+    }
+    @media (min-width: 720px) {
+      .app { padding: var(--space-8); }
+      .actions { flex-direction: row; justify-content: space-between; }
+      .actions .btn { width: auto; min-width: 12rem; }
+      .welcome-actions .btn { width: auto; min-width: 14rem; justify-self: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* === Score hero & 4-band color system === */
+    :root {
+      --band-excellent: #2f7d3a;
+      --band-excellent-soft: #e7f4ea;
+      --band-good: #6aa84f;
+      --band-good-soft: #eef6ea;
+      --band-regular: #e0a800;
+      --band-regular-soft: #fcf3d2;
+      --band-poor: var(--brand-red);
+      --band-poor-soft: var(--primary-soft);
+    }
+    .score-hero {
+      position: relative;
+      margin: var(--space-6) auto var(--space-5);
+      padding: var(--space-6) var(--space-5);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      overflow: hidden;
+    }
+    .score-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 6px;
+      background: var(--current-band, var(--brand-blue));
+      transition: background 220ms ease;
+    }
+    .score-hero[data-band="excellent"] { background: linear-gradient(180deg, var(--band-excellent-soft), var(--surface)); }
+    .score-hero[data-band="good"]      { background: linear-gradient(180deg, var(--band-good-soft), var(--surface)); }
+    .score-hero[data-band="regular"]   { background: linear-gradient(180deg, var(--band-regular-soft), var(--surface)); }
+    .score-hero[data-band="poor"]      { background: linear-gradient(180deg, var(--band-poor-soft), var(--surface)); }
+    .score-hero-title {
+      margin: 0 0 var(--space-2);
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .score-hero-figure {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-1);
+      margin-bottom: var(--space-3);
+    }
+    .score-percent {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 2rem + 6vw, 4.5rem);
+      line-height: 1;
+      font-weight: 700;
+      color: var(--current-band, var(--text));
+    }
+    .score-band-label {
+      display: inline-block;
+      padding: .3rem .9rem;
+      border-radius: 999px;
+      background: var(--current-band, var(--brand-blue));
+      color: #fff;
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: .02em;
+      box-shadow: 0 4px 12px rgba(32,22,20,.12);
+    }
+    .score-fraction {
+      margin: 0 0 var(--space-4);
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .score-bar {
+      width: 100%;
+      max-width: 28rem;
+      margin: 0 auto var(--space-4);
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.06);
+      overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--current-band, var(--brand-blue));
+      transition: width 900ms cubic-bezier(.22,1,.36,1), background 220ms ease;
+    }
+    .score-hero-msg {
+      max-width: 32rem;
+      margin: 0 auto;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .summary-section {
+      margin-top: var(--space-6);
+      text-align: left;
+    }
+    .summary-section-title {
+      margin-bottom: var(--space-3);
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+    .summary-item--excellent { border-left: 4px solid var(--band-excellent); }
+    .summary-item--regular   { border-left: 4px solid var(--band-regular); }
+    .summary-item--poor      { border-left: 4px solid var(--band-poor); }
+    .summary-item--empty     { border-left: 4px solid var(--border); opacity: .7; }
+    .summary-item .summary-item-value {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .summary-section--comments {
+      display: grid;
+      gap: var(--space-3);
+    }
+    .comment-card {
+      padding: var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .comment-card small {
+      display: block;
+      margin-bottom: var(--space-2);
+      font-weight: 600;
+      color: var(--muted);
+      font-size: .8rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .comment-card p {
+      margin: 0;
+      color: var(--text);
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .score-bar-fill { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="data:image/webp;base64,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" alt="" />
+          </div>
+          <div>
+            <div class="brand-title">Fundación y Casa Museo<br>Felisa Rincón de Gautier</div>
+            <div class="brand-subtitle" data-i18n="brand_subtitle">Encuesta de satisfacción</div>
+          </div>
+        </div>
+
+        <div id="progressWrap" class="progress-wrap" aria-live="polite" aria-atomic="true">
+          <div class="progress-meta">
+            <span id="progressText">Paso 1 de 5</span>
+            <span id="progressPercent">20%</span>
+          </div>
+          <div id="progressBar" class="progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-labelledby="progressText">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Welcome cover -->
+      <section id="consentScreen" class="screen active" aria-labelledby="welcomeTitle">
+        <div class="hero">
+          <article class="welcome">
+            <div class="welcome-logo">
+              <img src="data:image/webp;base64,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" alt="Logo de la Fundación y Casa Museo Felisa Rincón de Gautier" />
+            </div>
+            <span class="welcome-eyebrow" data-i18n="welcome_eyebrow">Bienvenida · Bienvenido</span>
+            <h1 id="welcomeTitle" class="welcome-title">Fundación y Casa Museo<br>Felisa Rincón de Gautier</h1>
+            <p class="welcome-intro" data-i18n="welcome_intro">Gracias por visitarnos. Nos encantaría conocer su opinión sobre su experiencia de hoy para seguir cuidando y mejorando este espacio de memoria y cultura puertorriqueña.</p>
+
+            <div class="fan-decor-wrap" aria-hidden="true"><svg class="fan-decor fan-sway" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill23" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke23" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle23" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill23)" stroke="url(#fanStroke23)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke23)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke23)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke23)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke23)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke23)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke23)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke23)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke23)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle23)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle23)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle23)"/></svg></div>
+
+            <span class="welcome-meta" aria-label="Duración estimada">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+              <span data-i18n="welcome_meta">Duración estimada: 3 minutos</span>
+            </span>
+
+            <div class="lang-group" role="group" aria-labelledby="langLabel">
+              <span id="langLabel" class="lang-label" data-i18n="lang_label">Idioma de la encuesta</span>
+              <div class="lang-toggle">
+                <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">Español</button>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+              </div>
+            </div>
+
+            <div class="welcome-actions">
+              <button id="continueBtn" class="btn btn-primary" type="button" data-i18n="continue_btn">Comenzar</button>
+            </div>
+
+            <div class="consent-inline">
+              <input id="consent" name="consent" type="checkbox" value="accepted" checked />
+              <label for="consent" data-i18n="consent_label">Al continuar, acepto que mis respuestas se utilicen de forma anónima para mejorar la experiencia del museo.</label>
+            </div>
+          </article>
+
+          <div id="consentError" class="error-box" role="alert" aria-live="assertive"></div>
+        </div>
+      </section>
+
+      <!-- Compatibility intermediate screen (kept hidden) -->
+      <section id="startScreen" class="screen" aria-labelledby="startTitle" aria-hidden="true">
+        <div class="hero">
+          <article class="panel">
+            <h1 id="startTitle">.</h1>
+          </article>
+          <button id="startBtn" class="btn btn-primary" type="button">Comenzar</button>
+        </div>
+      </section>
+
+      <form id="surveyForm" class="hidden" novalidate>
+        <section class="screen" data-step="1" aria-labelledby="step1Title">
+          <header class="step-header">
+            <div class="step-badge"><span data-i18n="progress_step_short">Paso 1</span></div>
+            <h2 id="step1Title" data-i18n="step1_title">Experiencia general</h2>
+            <p data-i18n="step1_help">Seleccione una opción para cada afirmación.</p>
+          </header>
+          <div class="fields"><fieldset class="field" data-qid="q1" data-scale="agreement"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill1)" stroke="url(#fanStroke1)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke1)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke1)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke1)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke1)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke1)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke1)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke1)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke1)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle1)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle1)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle1)"/></svg></span>  <span class="q-num">1.</span>  <span class="q-text" data-i18n="q1_text"></span>  <span class="required" aria-hidden="true">*</span>  <span class="sr-only" data-i18n="required_label">obligatorio</span></legend><div class="options" role="radiogroup" aria-required="true"><div class="option"><input id="q1-1" name="q1" type="radio" value="1" required><label for="q1-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">1</span><span class="opt-label" data-i18n="q1_opt1"></span></label></div><div class="option"><input id="q1-2" name="q1" type="radio" value="2"><label for="q1-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">2</span><span class="opt-label" data-i18n="q1_opt2"></span></label></div><div class="option"><input id="q1-3" name="q1" type="radio" value="3"><label for="q1-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">3</span><span class="opt-label" data-i18n="q1_opt3"></span></label></div></div></fieldset><fieldset class="field" data-qid="q2" data-scale="agreement"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill2)" stroke="url(#fanStroke2)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke2)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke2)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke2)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke2)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke2)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke2)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke2)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke2)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle2)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle2)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle2)"/></svg></span>  <span class="q-num">2.</span>  <span class="q-text" data-i18n="q2_text"></span>  <span class="required" aria-hidden="true">*</span>  <span class="sr-only" data-i18n="required_label">obligatorio</span></legend><div class="options" role="radiogroup" aria-required="true"><div class="option"><input id="q2-1" name="q2" type="radio" value="1" required><label for="q2-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">1</span><span class="opt-label" data-i18n="q2_opt1"></span></label></div><div class="option"><input id="q2-2" name="q2" type="radio" value="2"><label for="q2-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">2</span><span class="opt-label" data-i18n="q2_opt2"></span></label></div><div class="option"><input id="q2-3" name="q2" type="radio" value="3"><label for="q2-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">3</span><span class="opt-label" data-i18n="q2_opt3"></span></label></div></div></fieldset><fieldset class="field" data-qid="q3" data-scale="agreement"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill3)" stroke="url(#fanStroke3)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke3)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke3)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke3)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke3)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke3)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke3)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke3)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke3)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle3)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle3)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle3)"/></svg></span>  <span class="q-num">3.</span>  <span class="q-text" data-i18n="q3_text"></span>  <span class="required" aria-hidden="true">*</span>  <span class="sr-only" data-i18n="required_label">obligatorio</span></legend><div class="options" role="radiogroup" aria-required="true"><div class="option"><input id="q3-1" name="q3" type="radio" value="1" required><label for="q3-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">1</span><span class="opt-label" data-i18n="q3_opt1"></span></label></div><div class="option"><input id="q3-2" name="q3" type="radio" value="2"><label for="q3-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">2</span><span class="opt-label" data-i18n="q3_opt2"></span></label></div><div class="option"><input id="q3-3" name="q3" type="radio" value="3"><label for="q3-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">3</span><span class="opt-label" data-i18n="q3_opt3"></span></label></div></div></fieldset><fieldset class="field" data-qid="q4" data-scale="agreement"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill4)" stroke="url(#fanStroke4)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke4)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke4)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke4)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke4)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke4)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke4)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke4)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke4)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle4)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle4)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle4)"/></svg></span>  <span class="q-num">4.</span>  <span class="q-text" data-i18n="q4_text"></span>  <span class="required" aria-hidden="true">*</span>  <span class="sr-only" data-i18n="required_label">obligatorio</span></legend><div class="options" role="radiogroup" aria-required="true"><div class="option"><input id="q4-1" name="q4" type="radio" value="1" required><label for="q4-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">1</span><span class="opt-label" data-i18n="q4_opt1"></span></label></div><div class="option"><input id="q4-2" name="q4" type="radio" value="2"><label for="q4-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">2</span><span class="opt-label" data-i18n="q4_opt2"></span></label></div><div class="option"><input id="q4-3" name="q4" type="radio" value="3"><label for="q4-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">3</span><span class="opt-label" data-i18n="q4_opt3"></span></label></div></div></fieldset><fieldset class="field" data-qid="q5" data-scale="agreement"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill5)" stroke="url(#fanStroke5)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke5)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke5)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke5)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke5)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke5)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke5)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke5)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke5)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle5)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle5)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle5)"/></svg></span>  <span class="q-num">5.</span>  <span class="q-text" data-i18n="q5_text"></span>  <span class="required" aria-hidden="true">*</span>  <span class="sr-only" data-i18n="required_label">obligatorio</span></legend><div class="options" role="radiogroup" aria-required="true"><div class="option"><input id="q5-1" name="q5" type="radio" value="1" required><label for="q5-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">1</span><span class="opt-label" data-i18n="q5_opt1"></span></label></div><div class="option"><input id="q5-2" name="q5" type="radio" value="2"><label for="q5-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">2</span><span class="opt-label" data-i18n="q5_opt2"></span></label></div><div class="option"><input id="q5-3" name="q5" type="radio" value="3"><label for="q5-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">3</span><span class="opt-label" data-i18n="q5_opt3"></span></label></div></div></fieldset></div>
+          <div id="error-step-1" class="error-box" role="alert" aria-live="assertive"></div>
+          <div class="actions"><button class="btn btn-primary" type="button" data-next data-i18n="next_btn">Siguiente</button></div>
+        </section>
+
+        <section class="screen" data-step="2" aria-labelledby="step2Title">
+          <header class="step-header">
+            <div class="step-badge"><span>Paso 2</span></div>
+            <h2 id="step2Title" data-i18n="step2_title">Recorrido y orientación</h2>
+            <p data-i18n="step2_help">Seleccione una opción para cada afirmación.</p>
+          </header>
+          <div class="fields"><fieldset class="field" data-qid="q6" data-scale="frequency"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill6)" stroke="url(#fanStroke6)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke6)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke6)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke6)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke6)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke6)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke6)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke6)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke6)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle6)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle6)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle6)"/></svg></span>  <span class="q-num">6.</span>  <span class="q-text" data-i18n="q6_text"></span>  <span class="required" aria-hidden="true">*</span>  <span class="sr-only" data-i18n="required_label">obligatorio</span></legend><div class="options" role="radiogroup" aria-required="true"><div class="option"><input id="q6-1" name="q6" type="radio" value="1" required><label for="q6-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">1</span><span class="opt-label" data-i18n="q6_opt1"></span></label></div><div class="option"><input id="q6-2" name="q6" type="radio" value="2"><label for="q6-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">2</span><span class="opt-label" data-i18n="q6_opt2"></span></label></div><div class="option"><input id="q6-3" name="q6" type="radio" value="3"><label for="q6-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">3</span><span class="opt-label" data-i18n="q6_opt3"></span></label></div></div></fieldset><fieldset class="field" data-qid="q7" data-scale="agreement"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill7)" stroke="url(#fanStroke7)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke7)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke7)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke7)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke7)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke7)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke7)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke7)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke7)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle7)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle7)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle7)"/></svg></span>  <span class="q-num">7.</span>  <span class="q-text" data-i18n="q7_text"></span>  <span class="required" aria-hidden="true">*</span>  <span class="sr-only" data-i18n="required_label">obligatorio</span></legend><div class="options" role="radiogroup" aria-required="true"><div class="option"><input id="q7-1" name="q7" type="radio" value="1" required><label for="q7-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">1</span><span class="opt-label" data-i18n="q7_opt1"></span></label></div><div class="option"><input id="q7-2" name="q7" type="radio" value="2"><label for="q7-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">2</span><span class="opt-label" data-i18n="q7_opt2"></span></label></div><div class="option"><input id="q7-3" name="q7" type="radio" value="3"><label for="q7-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">3</span><span class="opt-label" data-i18n="q7_opt3"></span></label></div></div></fieldset><fieldset class="field" data-qid="q8" data-scale="agreement"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill8)" stroke="url(#fanStroke8)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke8)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke8)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke8)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke8)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke8)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke8)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke8)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke8)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle8)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle8)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle8)"/></svg></span>  <span class="q-num">8.</span>  <span class="q-text" data-i18n="q8_text"></span>  <span class="required" aria-hidden="true">*</span>  <span class="sr-only" data-i18n="required_label">obligatorio</span></legend><div class="options" role="radiogroup" aria-required="true"><div class="option"><input id="q8-1" name="q8" type="radio" value="1" required><label for="q8-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">1</span><span class="opt-label" data-i18n="q8_opt1"></span></label></div><div class="option"><input id="q8-2" name="q8" type="radio" value="2"><label for="q8-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">2</span><span class="opt-label" data-i18n="q8_opt2"></span></label></div><div class="option"><input id="q8-3" name="q8" type="radio" value="3"><label for="q8-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">3</span><span class="opt-label" data-i18n="q8_opt3"></span></label></div></div></fieldset><fieldset class="field" data-qid="q9" data-scale="agreement"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill9)" stroke="url(#fanStroke9)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke9)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke9)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke9)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke9)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke9)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke9)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke9)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke9)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle9)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle9)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle9)"/></svg></span>  <span class="q-num">9.</span>  <span class="q-text" data-i18n="q9_text"></span>  <span class="required" aria-hidden="true">*</span>  <span class="sr-only" data-i18n="required_label">obligatorio</span></legend><div class="options" role="radiogroup" aria-required="true"><div class="option"><input id="q9-1" name="q9" type="radio" value="1" required><label for="q9-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">1</span><span class="opt-label" data-i18n="q9_opt1"></span></label></div><div class="option"><input id="q9-2" name="q9" type="radio" value="2"><label for="q9-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">2</span><span class="opt-label" data-i18n="q9_opt2"></span></label></div><div class="option"><input id="q9-3" name="q9" type="radio" value="3"><label for="q9-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">3</span><span class="opt-label" data-i18n="q9_opt3"></span></label></div></div></fieldset></div>
+          <div id="error-step-2" class="error-box" role="alert" aria-live="assertive"></div>
+          <div class="actions">
+            <button class="btn btn-secondary" type="button" data-prev data-i18n="prev_btn">Anterior</button>
+            <button class="btn btn-primary" type="button" data-next data-i18n="next_btn">Siguiente</button>
+          </div>
+        </section>
+
+        <section class="screen" data-step="3" aria-labelledby="step3Title">
+          <header class="step-header">
+            <div class="step-badge"><span>Paso 3</span></div>
+            <h2 id="step3Title" data-i18n="step3_title">Personal e instalaciones</h2>
+            <p data-i18n="step3_help">Seleccione la opción que mejor represente su experiencia.</p>
+          </header>
+          <div class="fields"><fieldset class="field" data-qid="q10" data-scale="frequency"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill10)" stroke="url(#fanStroke10)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke10)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke10)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke10)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke10)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke10)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke10)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke10)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke10)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle10)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle10)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle10)"/></svg></span>  <span class="q-num">10.</span>  <span class="q-text" data-i18n="q10_text"></span>  <span class="required" aria-hidden="true">*</span>  <span class="sr-only" data-i18n="required_label">obligatorio</span></legend><div class="options" role="radiogroup" aria-required="true"><div class="option"><input id="q10-1" name="q10" type="radio" value="1" required><label for="q10-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">1</span><span class="opt-label" data-i18n="q10_opt1"></span></label></div><div class="option"><input id="q10-2" name="q10" type="radio" value="2"><label for="q10-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">2</span><span class="opt-label" data-i18n="q10_opt2"></span></label></div><div class="option"><input id="q10-3" name="q10" type="radio" value="3"><label for="q10-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">3</span><span class="opt-label" data-i18n="q10_opt3"></span></label></div></div></fieldset><fieldset class="field" data-qid="q11" data-scale="frequency"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill11)" stroke="url(#fanStroke11)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke11)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke11)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke11)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke11)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke11)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke11)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke11)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke11)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle11)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle11)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle11)"/></svg></span>  <span class="q-num">11.</span>  <span class="q-text" data-i18n="q11_text"></span>  <span class="required" aria-hidden="true">*</span>  <span class="sr-only" data-i18n="required_label">obligatorio</span></legend><div class="options" role="radiogroup" aria-required="true"><div class="option"><input id="q11-1" name="q11" type="radio" value="1" required><label for="q11-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">1</span><span class="opt-label" data-i18n="q11_opt1"></span></label></div><div class="option"><input id="q11-2" name="q11" type="radio" value="2"><label for="q11-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">2</span><span class="opt-label" data-i18n="q11_opt2"></span></label></div><div class="option"><input id="q11-3" name="q11" type="radio" value="3"><label for="q11-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">3</span><span class="opt-label" data-i18n="q11_opt3"></span></label></div></div></fieldset><fieldset class="field" data-qid="q12" data-scale="quality"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill12" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke12" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle12" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill12)" stroke="url(#fanStroke12)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke12)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke12)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke12)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke12)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke12)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke12)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke12)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke12)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle12)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle12)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle12)"/></svg></span>  <span class="q-num">12.</span>  <span class="q-text" data-i18n="q12_text"></span>  <span class="required" aria-hidden="true">*</span>  <span class="sr-only" data-i18n="required_label">obligatorio</span></legend><div class="options" role="radiogroup" aria-required="true"><div class="option"><input id="q12-1" name="q12" type="radio" value="1" required><label for="q12-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">1</span><span class="opt-label" data-i18n="q12_opt1"></span></label></div><div class="option"><input id="q12-2" name="q12" type="radio" value="2"><label for="q12-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">2</span><span class="opt-label" data-i18n="q12_opt2"></span></label></div><div class="option"><input id="q12-3" name="q12" type="radio" value="3"><label for="q12-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">3</span><span class="opt-label" data-i18n="q12_opt3"></span></label></div></div></fieldset><fieldset class="field" data-qid="q13" data-scale="likelihood"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill13" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke13" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle13" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill13)" stroke="url(#fanStroke13)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke13)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke13)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke13)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke13)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke13)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke13)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke13)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke13)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle13)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle13)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle13)"/></svg></span>  <span class="q-num">13.</span>  <span class="q-text" data-i18n="q13_text"></span>  <span class="required" aria-hidden="true">*</span>  <span class="sr-only" data-i18n="required_label">obligatorio</span></legend><div class="options" role="radiogroup" aria-required="true"><div class="option"><input id="q13-1" name="q13" type="radio" value="1" required><label for="q13-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">1</span><span class="opt-label" data-i18n="q13_opt1"></span></label></div><div class="option"><input id="q13-2" name="q13" type="radio" value="2"><label for="q13-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">2</span><span class="opt-label" data-i18n="q13_opt2"></span></label></div><div class="option"><input id="q13-3" name="q13" type="radio" value="3"><label for="q13-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">3</span><span class="opt-label" data-i18n="q13_opt3"></span></label></div></div></fieldset><fieldset class="field" data-qid="q14" data-scale="likelihood"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill14" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke14" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle14" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill14)" stroke="url(#fanStroke14)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke14)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke14)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke14)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke14)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke14)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke14)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke14)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke14)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle14)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle14)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle14)"/></svg></span>  <span class="q-num">14.</span>  <span class="q-text" data-i18n="q14_text"></span>  <span class="required" aria-hidden="true">*</span>  <span class="sr-only" data-i18n="required_label">obligatorio</span></legend><div class="options" role="radiogroup" aria-required="true"><div class="option"><input id="q14-1" name="q14" type="radio" value="1" required><label for="q14-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">1</span><span class="opt-label" data-i18n="q14_opt1"></span></label></div><div class="option"><input id="q14-2" name="q14" type="radio" value="2"><label for="q14-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">2</span><span class="opt-label" data-i18n="q14_opt2"></span></label></div><div class="option"><input id="q14-3" name="q14" type="radio" value="3"><label for="q14-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-num">3</span><span class="opt-label" data-i18n="q14_opt3"></span></label></div></div></fieldset></div>
+          <div id="error-step-3" class="error-box" role="alert" aria-live="assertive"></div>
+          <div class="actions">
+            <button class="btn btn-secondary" type="button" data-prev data-i18n="prev_btn">Anterior</button>
+            <button class="btn btn-primary" type="button" data-next data-i18n="next_btn">Siguiente</button>
+          </div>
+        </section>
+
+        <section class="screen" data-step="4" aria-labelledby="step4Title">
+          <header class="step-header">
+            <div class="step-badge"><span>Paso 4</span></div>
+            <h2 id="step4Title" data-i18n="step4_title">Datos de la visita</h2>
+            <p data-i18n="step4_help">Seleccione una sola opción para cada pregunta.</p>
+          </header>
+          <div class="fields"><fieldset class="field choice-field" data-qid="q15"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill15" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke15" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle15" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill15)" stroke="url(#fanStroke15)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke15)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke15)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke15)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke15)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke15)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke15)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke15)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke15)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle15)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle15)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle15)"/></svg></span>  <span class="q-num">15.</span>  <span class="q-text" data-i18n="q15_text"></span>  <span class="hint" data-i18n="optional_label">Opcional</span></legend><div class="options" role="radiogroup"><div class="option"><input id="q15-1" name="q15" type="radio" value="Sí" data-value-es="Sí" data-value-en="Sí"><label for="q15-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q15_opt1"></span></label></div><div class="option"><input id="q15-2" name="q15" type="radio" value="No" data-value-es="No" data-value-en="No"><label for="q15-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q15_opt2"></span></label></div></div></fieldset><fieldset class="field choice-field" data-qid="q16"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill16" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke16" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle16" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill16)" stroke="url(#fanStroke16)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke16)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke16)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke16)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke16)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke16)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke16)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke16)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke16)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle16)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle16)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle16)"/></svg></span>  <span class="q-num">16.</span>  <span class="q-text" data-i18n="q16_text"></span>  <span class="hint" data-i18n="optional_label">Opcional</span></legend><div class="options" role="radiogroup"><div class="option"><input id="q16-1" name="q16" type="radio" value="Solo(a)" data-value-es="Solo(a)" data-value-en="Solo(a)"><label for="q16-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q16_opt1"></span></label></div><div class="option"><input id="q16-2" name="q16" type="radio" value="Pareja" data-value-es="Pareja" data-value-en="Pareja"><label for="q16-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q16_opt2"></span></label></div><div class="option"><input id="q16-3" name="q16" type="radio" value="Familia" data-value-es="Familia" data-value-en="Familia"><label for="q16-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q16_opt3"></span></label></div><div class="option"><input id="q16-4" name="q16" type="radio" value="Amistades" data-value-es="Amistades" data-value-en="Amistades"><label for="q16-4"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q16_opt4"></span></label></div><div class="option"><input id="q16-5" name="q16" type="radio" value="Grupo escolar o universitario" data-value-es="Grupo escolar o universitario" data-value-en="Grupo escolar o universitario"><label for="q16-5"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q16_opt5"></span></label></div><div class="option"><input id="q16-6" name="q16" type="radio" value="Grupo turístico" data-value-es="Grupo turístico" data-value-en="Grupo turístico"><label for="q16-6"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q16_opt6"></span></label></div><div class="option"><input id="q16-7" name="q16" type="radio" value="Otro" data-value-es="Otro" data-value-en="Otro"><label for="q16-7"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q16_opt7"></span></label></div></div></fieldset><fieldset class="field choice-field" data-qid="q17"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill17" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke17" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle17" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill17)" stroke="url(#fanStroke17)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke17)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke17)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke17)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke17)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke17)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke17)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke17)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke17)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle17)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle17)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle17)"/></svg></span>  <span class="q-num">17.</span>  <span class="q-text" data-i18n="q17_text"></span>  <span class="hint" data-i18n="optional_label">Opcional</span></legend><div class="options" role="radiogroup"><div class="option"><input id="q17-1" name="q17" type="radio" value="Interés personal" data-value-es="Interés personal" data-value-en="Interés personal"><label for="q17-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q17_opt1"></span></label></div><div class="option"><input id="q17-2" name="q17" type="radio" value="Turismo" data-value-es="Turismo" data-value-en="Turismo"><label for="q17-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q17_opt2"></span></label></div><div class="option"><input id="q17-3" name="q17" type="radio" value="Actividad educativa" data-value-es="Actividad educativa" data-value-en="Actividad educativa"><label for="q17-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q17_opt3"></span></label></div><div class="option"><input id="q17-4" name="q17" type="radio" value="Acompañar a otra persona" data-value-es="Acompañar a otra persona" data-value-en="Acompañar a otra persona"><label for="q17-4"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q17_opt4"></span></label></div><div class="option"><input id="q17-5" name="q17" type="radio" value="Evento o actividad especial" data-value-es="Evento o actividad especial" data-value-en="Evento o actividad especial"><label for="q17-5"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q17_opt5"></span></label></div><div class="option"><input id="q17-6" name="q17" type="radio" value="Otro" data-value-es="Otro" data-value-en="Otro"><label for="q17-6"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q17_opt6"></span></label></div></div></fieldset><fieldset class="field choice-field" data-qid="q18"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill18" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke18" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle18" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill18)" stroke="url(#fanStroke18)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke18)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke18)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke18)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke18)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke18)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke18)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke18)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke18)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle18)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle18)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle18)"/></svg></span>  <span class="q-num">18.</span>  <span class="q-text" data-i18n="q18_text"></span>  <span class="hint" data-i18n="optional_label">Opcional</span></legend><div class="options" role="radiogroup"><div class="option"><input id="q18-1" name="q18" type="radio" value="Menor de 18" data-value-es="Menor de 18" data-value-en="Menor de 18"><label for="q18-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q18_opt1"></span></label></div><div class="option"><input id="q18-2" name="q18" type="radio" value="18–24" data-value-es="18–24" data-value-en="18–24"><label for="q18-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q18_opt2"></span></label></div><div class="option"><input id="q18-3" name="q18" type="radio" value="25–34" data-value-es="25–34" data-value-en="25–34"><label for="q18-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q18_opt3"></span></label></div><div class="option"><input id="q18-4" name="q18" type="radio" value="35–44" data-value-es="35–44" data-value-en="35–44"><label for="q18-4"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q18_opt4"></span></label></div><div class="option"><input id="q18-5" name="q18" type="radio" value="45–54" data-value-es="45–54" data-value-en="45–54"><label for="q18-5"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q18_opt5"></span></label></div><div class="option"><input id="q18-6" name="q18" type="radio" value="55–64" data-value-es="55–64" data-value-en="55–64"><label for="q18-6"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q18_opt6"></span></label></div><div class="option"><input id="q18-7" name="q18" type="radio" value="65 o más" data-value-es="65 o más" data-value-en="65 o más"><label for="q18-7"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q18_opt7"></span></label></div><div class="option"><input id="q18-8" name="q18" type="radio" value="Prefiero no decirlo" data-value-es="Prefiero no decirlo" data-value-en="Prefiero no decirlo"><label for="q18-8"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q18_opt8"></span></label></div></div></fieldset></div>
+          <div id="error-step-4" class="error-box" role="alert" aria-live="assertive"></div>
+          <div class="actions">
+            <button class="btn btn-secondary" type="button" data-prev data-i18n="prev_btn">Anterior</button>
+            <button class="btn btn-primary" type="button" data-next data-i18n="next_btn">Siguiente</button>
+          </div>
+        </section>
+
+        <section class="screen" data-step="5" aria-labelledby="step5Title">
+          <header class="step-header">
+            <div class="step-badge"><span>Paso 5</span></div>
+            <h2 id="step5Title" data-i18n="step5_title">Perfil y comentarios finales</h2>
+            <p data-i18n="step5_help">Las preguntas 21 y 22 son opcionales.</p>
+          </header>
+          <div class="fields"><fieldset class="field choice-field" data-qid="q19"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill19" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke19" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle19" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill19)" stroke="url(#fanStroke19)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke19)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke19)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke19)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke19)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke19)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke19)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke19)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke19)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle19)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle19)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle19)"/></svg></span>  <span class="q-num">19.</span>  <span class="q-text" data-i18n="q19_text"></span>  <span class="hint" data-i18n="optional_label">Opcional</span></legend><div class="options" role="radiogroup"><div class="option"><input id="q19-1" name="q19" type="radio" value="San Juan" data-value-es="San Juan" data-value-en="San Juan"><label for="q19-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q19_opt1"></span></label></div><div class="option"><input id="q19-2" name="q19" type="radio" value="Otro municipio de Puerto Rico" data-value-es="Otro municipio de Puerto Rico" data-value-en="Otro municipio de Puerto Rico"><label for="q19-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q19_opt2"></span></label></div><div class="option"><input id="q19-3" name="q19" type="radio" value="Estados Unidos" data-value-es="Estados Unidos" data-value-en="Estados Unidos"><label for="q19-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q19_opt3"></span></label></div><div class="option"><input id="q19-4" name="q19" type="radio" value="Otro país" data-value-es="Otro país" data-value-en="Otro país"><label for="q19-4"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q19_opt4"></span></label></div><div class="option"><input id="q19-5" name="q19" type="radio" value="Prefiero no decirlo" data-value-es="Prefiero no decirlo" data-value-en="Prefiero no decirlo"><label for="q19-5"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q19_opt5"></span></label></div></div></fieldset><fieldset class="field choice-field" data-qid="q20"><legend class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill20" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke20" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle20" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill20)" stroke="url(#fanStroke20)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke20)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke20)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke20)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke20)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke20)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke20)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke20)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke20)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle20)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle20)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle20)"/></svg></span>  <span class="q-num">20.</span>  <span class="q-text" data-i18n="q20_text"></span>  <span class="hint" data-i18n="optional_label">Opcional</span></legend><div class="options" role="radiogroup"><div class="option"><input id="q20-1" name="q20" type="radio" value="Español" data-value-es="Español" data-value-en="Español"><label for="q20-1"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q20_opt1"></span></label></div><div class="option"><input id="q20-2" name="q20" type="radio" value="English" data-value-es="English" data-value-en="English"><label for="q20-2"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q20_opt2"></span></label></div><div class="option"><input id="q20-3" name="q20" type="radio" value="Otro" data-value-es="Otro" data-value-en="Otro"><label for="q20-3"><span class="opt-bullet" aria-hidden="true"></span><span class="opt-label" data-i18n="q20_opt3"></span></label></div></div></fieldset><div class="field text-field" data-qid="q21"><label for="q21" class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill21" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke21" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle21" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill21)" stroke="url(#fanStroke21)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke21)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke21)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke21)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke21)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke21)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke21)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke21)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke21)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle21)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle21)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle21)"/></svg></span>  <span class="q-num">21.</span>  <span class="q-text" data-i18n="q21_text"></span>  <span class="hint" data-i18n="optional_label">Opcional</span></label><textarea id="q21" name="q21" data-i18n-attr-placeholder="textarea_placeholder"></textarea></div><div class="field text-field" data-qid="q22"><label for="q22" class="q-legend">  <span class="q-icon" aria-hidden="true"><svg class="fan-icon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill22" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke22" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle22" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill22)" stroke="url(#fanStroke22)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke22)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke22)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke22)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke22)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke22)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke22)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke22)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke22)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle22)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle22)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle22)"/></svg></span>  <span class="q-num">22.</span>  <span class="q-text" data-i18n="q22_text"></span>  <span class="hint" data-i18n="optional_label">Opcional</span></label><textarea id="q22" name="q22" data-i18n-attr-placeholder="textarea_placeholder"></textarea></div></div>
+          <div id="submitStatus" class="status-box" aria-live="polite" aria-atomic="true"></div>
+          <div id="error-step-5" class="error-box" role="alert" aria-live="assertive"></div>
+          <div class="actions">
+            <button class="btn btn-secondary" type="button" data-prev data-i18n="prev_btn">Anterior</button>
+            <button id="submitBtn" class="btn btn-primary" type="submit" data-i18n="submit_btn">Enviar encuesta</button>
+          </div>
+        </section>
+      </form>
+
+      <section id="thankYouScreen" class="screen" aria-labelledby="thankYouTitle">
+        <div class="hero">
+          <article class="thanks">
+            <div class="thanks-confirm" aria-hidden="true">
+              <div class="success-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+              </div>
+              <span class="thanks-confirm-text" data-i18n="thanks_confirm">Encuesta enviada</span>
+            </div>
+
+            <div class="fan-decor-wrap" aria-hidden="true"><svg class="fan-decor fan-sway-soft" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fanFill24" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EE"/><stop offset=".55" stop-color="#E7DCEE"/><stop offset="1" stop-color="#B9A4C9"/></linearGradient><linearGradient id="fanStroke24" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7CB1"/><stop offset="1" stop-color="#2F608C"/></linearGradient><linearGradient id="fanHandle24" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A50D26"/><stop offset="1" stop-color="#7a0c1d"/></linearGradient></defs><g class="fan-body" transform="translate(32 50)"><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69 L 5.79 -1.55 A 6 6 0 0 0 -5.79 -1.55 Z" fill="url(#fanFill24)" stroke="url(#fanStroke24)" stroke-width="1.2" stroke-linejoin="round"/><line x1="-5.80" y1="-1.55" x2="-20.28" y2="-5.44" stroke="url(#fanStroke24)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-4.60" y1="-3.86" x2="-16.09" y2="-13.50" stroke="url(#fanStroke24)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="-2.54" y1="-5.44" x2="-8.87" y2="-19.03" stroke="url(#fanStroke24)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="0.00" y1="-6.00" x2="0.00" y2="-21.00" stroke="url(#fanStroke24)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="2.54" y1="-5.44" x2="8.87" y2="-19.03" stroke="url(#fanStroke24)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="4.60" y1="-3.86" x2="16.09" y2="-13.50" stroke="url(#fanStroke24)" stroke-width="1" stroke-linecap="round" opacity=".75"/><line x1="5.80" y1="-1.55" x2="20.28" y2="-5.44" stroke="url(#fanStroke24)" stroke-width="1" stroke-linecap="round" opacity=".75"/><path d="M -21.25 -5.69 A 22 22 0 0 1 21.25 -5.69" fill="none" stroke="url(#fanStroke24)" stroke-width="1.4" stroke-linecap="round"/><circle cx="0" cy="0" r="2.2" fill="url(#fanHandle24)" stroke="#fff" stroke-width=".6"/></g><rect x="30.6" y="50" width="2.8" height="9" rx="1.2" fill="url(#fanHandle24)"/><circle cx="32" cy="60.5" r="2.2" fill="url(#fanHandle24)"/></svg></div>
+
+            <h1 id="thankYouTitle" class="thanks-title" data-i18n="thanks_title">¡Gracias por completar la encuesta!</h1>
+            <p class="thanks-museum-name">Fundación y Casa Museo<br>Felisa Rincón de Gautier</p>
+            <p class="thanks-msg-visit" data-i18n="thanks_msg_visit">Gracias también por visitarnos hoy. Su tiempo y su opinión nos ayudan a seguir cuidando este espacio de memoria y cultura puertorriqueña.</p>
+            <p class="thanks-msg-recorded" data-i18n="thanks_msg">Sus respuestas fueron registradas correctamente en esta sesión.</p>
+
+            <div class="score-hero" id="scoreHero" data-band="" role="region" aria-live="polite">
+              <p class="score-hero-title" data-i18n="score_title">Su valoración</p>
+              <div class="score-hero-figure">
+                <span class="score-percent" id="scorePercent">0%</span>
+                <span class="score-band-label" id="scoreBandLabel"></span>
+              </div>
+              <p class="score-fraction" id="scoreFraction"></p>
+              <div class="score-bar" aria-hidden="true">
+                <div class="score-bar-fill" id="scoreBarFill"></div>
+              </div>
+              <p class="score-hero-msg" id="scoreBandMsg"></p>
+            </div>
+
+            <section class="summary-section">
+              <h3 class="summary-section-title" data-i18n="score_details_title">Detalle de respuestas valoradas</h3>
+              <div class="summary-grid" id="summaryGrid"></div>
+            </section>
+
+            <section class="summary-section summary-section--comments" id="summaryComments" style="display:none"></section>
+
+            <div class="thanks-actions">
+              <button id="restartBtn" class="btn btn-primary" type="button" data-i18n="restart_btn">Comenzar nueva encuesta</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    /* =========================================================
+       CONFIGURACIÓN (editar antes de publicar la encuesta)
+       =========================================================
+       MUSEUM_EMAIL    -> correo donde llegarán las respuestas.
+       APPS_SCRIPT_URL -> URL del Web App de Google Apps Script
+                          (debe terminar en /exec). Si se deja
+                          vacía, la encuesta funciona en modo
+                          DEMO y NO envía el correo.
+       Consulta INSTRUCCIONES.md para el paso a paso de despliegue.
+       ========================================================= */
+    const MUSEUM_EMAIL = "museofelisa@hotmail.com";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwNVTav4NfwLNcvzPrai-hSj15BD2XEKjCwPHigKExGNrbMpjbeAE2NlMuhE2mvVkm2/exec"; // <-- PEGAR AQUÍ la URL /exec del Apps Script
+    const MUSEUM_NAME = "Fundación y Casa Museo Felisa Rincón de Gautier";
+    const TOTAL_STEPS = 5;
+
+    // q1–q14 se valoran 1/2/3 puntos; máximo total = 42.
+    const SCORED_QUESTIONS = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12','q13','q14'];
+    const MAX_SCORE = SCORED_QUESTIONS.length * 3; // 42
+
+    // Bandas estilo NPS (4 niveles, ordenadas de mayor a menor umbral).
+    const SCORE_BANDS = [
+      { id: 'excellent', min: 0.85, colorVar: '--band-excellent' },
+      { id: 'good',      min: 0.70, colorVar: '--band-good' },
+      { id: 'regular',   min: 0.50, colorVar: '--band-regular' },
+      { id: 'poor',      min: 0.00, colorVar: '--band-poor' }
+    ];
+
+    const REQUIRED_BY_STEP = {
+      1: ['q1', 'q2', 'q3', 'q4', 'q5'],
+      2: ['q6', 'q7', 'q8', 'q9'],
+      3: ['q10', 'q11', 'q12', 'q13', 'q14'],
+      4: ['q15', 'q16', 'q17', 'q18'],
+      5: ['q19', 'q20']
+    };
+
+    const I18N = {"es": {"doc_title": "Encuesta de Satisfacción | Fundación y Casa Museo Felisa Rincón de Gautier", "brand_subtitle": "Encuesta de satisfacción", "progress_step": "Paso {n} de {total}", "welcome_eyebrow": "Bienvenida · Bienvenido", "welcome_intro": "Gracias por visitarnos. Nos encantaría conocer su opinión sobre su experiencia de hoy para seguir cuidando y mejorando este espacio de memoria y cultura puertorriqueña.", "welcome_meta": "Duración estimada: 3 minutos", "lang_label": "Idioma de la encuesta", "continue_btn": "Comenzar", "consent_label": "Al continuar, acepto que mis respuestas se utilicen de forma anónima para mejorar la experiencia del museo.", "consent_error": "Debe aceptar el consentimiento para continuar.", "step1_title": "Experiencia general", "step1_help": "Seleccione una opción para cada afirmación.", "step2_title": "Recorrido y orientación", "step2_help": "Seleccione una opción para cada afirmación.", "step3_title": "Personal e instalaciones", "step3_help": "Seleccione la opción que mejor represente su experiencia.", "step4_title": "Datos de la visita", "step4_help": "Seleccione una sola opción para cada pregunta.", "step5_title": "Perfil y comentarios finales", "step5_help": "Las preguntas 21 y 22 son opcionales.", "next_btn": "Siguiente", "prev_btn": "Anterior", "submit_btn": "Enviar encuesta", "submit_btn_sending": "Enviando...", "thanks_confirm": "Encuesta enviada", "thanks_title": "¡Gracias por completar la encuesta!", "thanks_msg_visit": "Gracias también por visitarnos hoy. Su tiempo y su opinión nos ayudan a seguir cuidando este espacio de memoria y cultura puertorriqueña.", "thanks_msg": "Sus respuestas fueron registradas correctamente en esta sesión.", "restart_btn": "Comenzar nueva encuesta", "required_label": "obligatorio", "optional_label": "Opcional", "textarea_placeholder": "Escriba su respuesta aquí", "q21_text": "¿Qué fue lo que más disfrutó de su visita hoy?", "q22_text": "¿Qué deberíamos mejorar para ofrecer una mejor experiencia?", "q15_text": "¿Es esta su primera visita a este museo?", "q16_text": "¿Con quién realizó la visita hoy?", "q17_text": "¿Cuál fue el motivo principal de su visita hoy?", "q18_text": "¿Cuál es su rango de edad?", "q19_text": "¿De dónde nos visita hoy?", "q20_text": "¿Cuál es su idioma preferido?", "validation_required": "Debe completar las preguntas obligatorias: {qs}.", "submit_preparing": "Preparando envío...", "submit_sending": "Enviando respuestas...", "submit_error": "No se pudo enviar la encuesta. Verifique la conexión o la configuración de Google Apps Script e intente nuevamente.", "no_response": "Sin respuesta", "q1_text": "En general, quedé satisfecho(a) con mi visita al museo hoy.", "q2_text": "La experiencia general cumplió mis expectativas.", "q3_text": "Las exhibiciones me parecieron interesantes.", "q4_text": "La información presentada fue clara y fácil de entender.", "q5_text": "Durante la visita aprendí algo nuevo.", "q6_text": "La experiencia del museo logró mantener mi atención e interés.", "q7_text": "Fue fácil orientarme dentro del museo.", "q8_text": "La señalización me ayudó a ubicar salas, servicios y salidas.", "q9_text": "El recorrido fue cómodo y fácil de seguir.", "q10_text": "El personal del museo fue amable y respetuoso.", "q11_text": "Cuando necesité ayuda, el personal estuvo disponible para orientarme.", "q12_text": "Las instalaciones del museo estuvieron limpias, cómodas y bien cuidadas.", "q13_text": "¿Qué probabilidad hay de que recomiende este museo a otra persona?", "q14_text": "¿Qué probabilidad hay de que vuelva a visitar este museo en el futuro?", "q1_opt1": "En desacuerdo", "q1_opt2": "Neutral", "q1_opt3": "De acuerdo", "q2_opt1": "En desacuerdo", "q2_opt2": "Neutral", "q2_opt3": "De acuerdo", "q3_opt1": "En desacuerdo", "q3_opt2": "Neutral", "q3_opt3": "De acuerdo", "q4_opt1": "En desacuerdo", "q4_opt2": "Neutral", "q4_opt3": "De acuerdo", "q5_opt1": "En desacuerdo", "q5_opt2": "Neutral", "q5_opt3": "De acuerdo", "q6_opt1": "Nunca", "q6_opt2": "A veces", "q6_opt3": "Siempre", "q7_opt1": "En desacuerdo", "q7_opt2": "Neutral", "q7_opt3": "De acuerdo", "q8_opt1": "En desacuerdo", "q8_opt2": "Neutral", "q8_opt3": "De acuerdo", "q9_opt1": "En desacuerdo", "q9_opt2": "Neutral", "q9_opt3": "De acuerdo", "q10_opt1": "Nunca", "q10_opt2": "A veces", "q10_opt3": "Siempre", "q11_opt1": "Nunca", "q11_opt2": "A veces", "q11_opt3": "Siempre", "q12_opt1": "Mala", "q12_opt2": "Aceptable", "q12_opt3": "Buena", "q13_opt1": "Poco probable", "q13_opt2": "Probable", "q13_opt3": "Muy probable", "q14_opt1": "Poco probable", "q14_opt2": "Probable", "q14_opt3": "Muy probable", "q15_opt1": "Sí", "q15_opt2": "No", "q16_opt1": "Solo(a)", "q16_opt2": "Pareja", "q16_opt3": "Familia", "q16_opt4": "Amistades", "q16_opt5": "Grupo escolar o universitario", "q16_opt6": "Grupo turístico", "q16_opt7": "Otro", "q17_opt1": "Interés personal", "q17_opt2": "Turismo", "q17_opt3": "Actividad educativa", "q17_opt4": "Acompañar a otra persona", "q17_opt5": "Evento o actividad especial", "q17_opt6": "Otro", "q18_opt1": "Menor de 18", "q18_opt2": "18–24", "q18_opt3": "25–34", "q18_opt4": "35–44", "q18_opt5": "45–54", "q18_opt6": "55–64", "q18_opt7": "65 o más", "q18_opt8": "Prefiero no decirlo", "q19_opt1": "San Juan", "q19_opt2": "Otro municipio de Puerto Rico", "q19_opt3": "Estados Unidos", "q19_opt4": "Otro país", "q19_opt5": "Prefiero no decirlo", "q20_opt1": "Español", "q20_opt2": "English", "band_excellent_label": "Excelente", "band_excellent_msg": "¡Felicidades al equipo del museo! La visita fue calificada como una experiencia sobresaliente.", "band_good_label": "Bueno", "band_good_msg": "La visita fue positiva. Hay aspectos sobresalientes y oportunidades concretas de mejora.", "band_regular_label": "Regular", "band_regular_msg": "La experiencia fue aceptable pero quedan áreas importantes por mejorar.", "band_poor_label": "Necesita mejora", "band_poor_msg": "La experiencia estuvo por debajo de lo esperado. Revisaremos sus comentarios para mejorar.", "score_title": "Su valoración", "score_points": "puntos", "score_details_title": "Detalle de respuestas valoradas", "comments_title": "Sus comentarios", "q20_opt3": "Otro"}, "en": {"doc_title": "Satisfaction Survey | Fundación y Casa Museo Felisa Rincón de Gautier", "brand_subtitle": "Satisfaction survey", "progress_step": "Step {n} of {total}", "welcome_eyebrow": "Welcome", "welcome_intro": "Thank you for visiting us. We would love to hear your thoughts about your experience today so we can continue to care for and improve this space of Puerto Rican memory and culture.", "welcome_meta": "Estimated time: 3 minutes", "lang_label": "Survey language", "continue_btn": "Start", "consent_label": "By continuing, I agree that my responses may be used anonymously to improve the museum experience.", "consent_error": "You must accept the consent statement to continue.", "step1_title": "Overall experience", "step1_help": "Select one option for each statement.", "step2_title": "Tour and orientation", "step2_help": "Select one option for each statement.", "step3_title": "Staff and facilities", "step3_help": "Select the option that best represents your experience.", "step4_title": "Visit details", "step4_help": "Select a single option for each question.", "step5_title": "Profile and final comments", "step5_help": "Questions 21 and 22 are optional.", "next_btn": "Next", "prev_btn": "Previous", "submit_btn": "Submit survey", "submit_btn_sending": "Sending...", "thanks_confirm": "Survey submitted", "thanks_title": "Thank you for completing the survey!", "thanks_msg_visit": "Thank you also for visiting us today. Your time and your feedback help us continue to care for this space of Puerto Rican memory and culture.", "thanks_msg": "Your responses were recorded successfully in this session.", "restart_btn": "Start a new survey", "required_label": "required", "optional_label": "Optional", "textarea_placeholder": "Write your answer here", "q21_text": "What did you enjoy most about your visit today?", "q22_text": "What should we improve to offer a better experience?", "q15_text": "Is this your first visit to this museum?", "q16_text": "Who did you visit with today?", "q17_text": "What was the main reason for your visit today?", "q18_text": "What is your age range?", "q19_text": "Where are you visiting from today?", "q20_text": "What is your preferred language?", "validation_required": "Please complete the required questions: {qs}.", "submit_preparing": "Preparing submission...", "submit_sending": "Sending responses...", "submit_error": "The survey could not be submitted. Please check your connection or Google Apps Script configuration and try again.", "no_response": "No response", "q1_text": "Overall, I was satisfied with my visit to the museum today.", "q2_text": "The overall experience met my expectations.", "q3_text": "I found the exhibits interesting.", "q4_text": "The information presented was clear and easy to understand.", "q5_text": "I learned something new during the visit.", "q6_text": "The museum experience kept my attention and interest.", "q7_text": "It was easy for me to find my way around the museum.", "q8_text": "The signage helped me locate rooms, services, and exits.", "q9_text": "The tour was comfortable and easy to follow.", "q10_text": "The museum staff was kind and respectful.", "q11_text": "When I needed help, staff was available to assist me.", "q12_text": "The museum facilities were clean, comfortable, and well-maintained.", "q13_text": "How likely are you to recommend this museum to another person?", "q14_text": "How likely are you to visit this museum again in the future?", "q1_opt1": "Disagree", "q1_opt2": "Neutral", "q1_opt3": "Agree", "q2_opt1": "Disagree", "q2_opt2": "Neutral", "q2_opt3": "Agree", "q3_opt1": "Disagree", "q3_opt2": "Neutral", "q3_opt3": "Agree", "q4_opt1": "Disagree", "q4_opt2": "Neutral", "q4_opt3": "Agree", "q5_opt1": "Disagree", "q5_opt2": "Neutral", "q5_opt3": "Agree", "q6_opt1": "Never", "q6_opt2": "Sometimes", "q6_opt3": "Always", "q7_opt1": "Disagree", "q7_opt2": "Neutral", "q7_opt3": "Agree", "q8_opt1": "Disagree", "q8_opt2": "Neutral", "q8_opt3": "Agree", "q9_opt1": "Disagree", "q9_opt2": "Neutral", "q9_opt3": "Agree", "q10_opt1": "Never", "q10_opt2": "Sometimes", "q10_opt3": "Always", "q11_opt1": "Never", "q11_opt2": "Sometimes", "q11_opt3": "Always", "q12_opt1": "Poor", "q12_opt2": "Acceptable", "q12_opt3": "Good", "q13_opt1": "Unlikely", "q13_opt2": "Likely", "q13_opt3": "Very likely", "q14_opt1": "Unlikely", "q14_opt2": "Likely", "q14_opt3": "Very likely", "q15_opt1": "Yes", "q15_opt2": "No", "q16_opt1": "Alone", "q16_opt2": "With a partner", "q16_opt3": "With family", "q16_opt4": "With friends", "q16_opt5": "School or university group", "q16_opt6": "Tour group", "q16_opt7": "Other", "q17_opt1": "Personal interest", "q17_opt2": "Tourism", "q17_opt3": "Educational activity", "q17_opt4": "Accompanying someone", "q17_opt5": "Special event or activity", "q17_opt6": "Other", "q18_opt1": "Under 18", "q18_opt2": "18–24", "q18_opt3": "25–34", "q18_opt4": "35–44", "q18_opt5": "45–54", "q18_opt6": "55–64", "q18_opt7": "65 or older", "q18_opt8": "Prefer not to say", "q19_opt1": "San Juan", "q19_opt2": "Another municipality in Puerto Rico", "q19_opt3": "United States", "q19_opt4": "Another country", "q19_opt5": "Prefer not to say", "q20_opt1": "Spanish", "q20_opt2": "English", "band_excellent_label": "Excellent", "band_excellent_msg": "Wonderful! Your visit was rated as an outstanding experience.", "band_good_label": "Good", "band_good_msg": "A positive visit overall, with clear strengths and a few areas to improve.", "band_regular_label": "Fair", "band_regular_msg": "An acceptable experience, but several aspects need attention.", "band_poor_label": "Needs improvement", "band_poor_msg": "The experience fell short of expectations. We will review your feedback carefully.", "score_title": "Your score", "score_points": "points", "score_details_title": "Details of scored answers", "comments_title": "Your comments", "q20_opt3": "Other"}};
+    let currentLang = 'es';
+
+    const ui = {
+      consentScreen: document.getElementById('consentScreen'),
+      startScreen: document.getElementById('startScreen'),
+      thankYouScreen: document.getElementById('thankYouScreen'),
+      form: document.getElementById('surveyForm'),
+      steps: Array.from(document.querySelectorAll('[data-step]')),
+      progressWrap: document.getElementById('progressWrap'),
+      progressText: document.getElementById('progressText'),
+      progressPercent: document.getElementById('progressPercent'),
+      progressFill: document.getElementById('progressFill'),
+      progressBar: document.getElementById('progressBar'),
+      consent: document.getElementById('consent'),
+      consentError: document.getElementById('consentError'),
+      continueBtn: document.getElementById('continueBtn'),
+      startBtn: document.getElementById('startBtn'),
+      submitBtn: document.getElementById('submitBtn'),
+      submitStatus: document.getElementById('submitStatus'),
+      restartBtn: document.getElementById('restartBtn'),
+      summaryGrid: document.getElementById('summaryGrid'),
+      langButtons: Array.from(document.querySelectorAll('.lang-btn'))
+    };
+
+    let currentStep = 1;
+    let isSubmitting = false;
+
+    function t(key, params) {
+      const dict = I18N[currentLang] || I18N.es;
+      let val = dict[key] != null ? dict[key] : (I18N.es[key] || key);
+      if (params) {
+        Object.keys(params).forEach(p => {
+          val = val.replace('{' + p + '}', params[p]);
+        });
+      }
+      return val;
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = currentLang;
+      document.title = t('doc_title');
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const val = t(key);
+        if (el.hasAttribute('data-i18n-html')) {
+          el.innerHTML = val;
+        } else {
+          el.textContent = val;
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-attr-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-attr-placeholder');
+        el.setAttribute('placeholder', t(key));
+      });
+
+      // Step badges (paso N / step N)
+      document.querySelectorAll('[data-step]').forEach(section => {
+        const stepNum = section.dataset.step;
+        const badgeSpan = section.querySelector('.step-badge span');
+        if (badgeSpan) {
+          badgeSpan.textContent = currentLang === 'es'
+            ? ('Paso ' + stepNum)
+            : ('Step ' + stepNum);
+        }
+      });
+
+      // Update language button pressed states
+      ui.langButtons.forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.lang === currentLang));
+      });
+
+      // Update progress text if visible
+      updateProgress();
+
+      // Update submit button label respecting current state
+      if (isSubmitting) {
+        ui.submitBtn.textContent = t('submit_btn_sending');
+      } else {
+        ui.submitBtn.textContent = t('submit_btn');
+      }
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      applyTranslations();
+    }
+
+    function getStep(step) {
+      return ui.steps.find(section => Number(section.dataset.step) === step);
+    }
+
+    function getErrorBox(step) {
+      return document.getElementById('error-step-' + step);
+    }
+
+    function showErrorBox(element, message) {
+      element.textContent = message;
+      element.classList.toggle('active', Boolean(message));
+    }
+
+    function clearAllErrors() {
+      showErrorBox(ui.consentError, '');
+      for (let step = 1; step <= TOTAL_STEPS; step += 1) {
+        const box = getErrorBox(step);
+        if (box) showErrorBox(box, '');
+      }
+      showStatus('');
+      ui.form.querySelectorAll('[aria-invalid="true"]').forEach(el => el.removeAttribute('aria-invalid'));
+      ui.consent.removeAttribute('aria-invalid');
+    }
+
+    function showStatus(message) {
+      ui.submitStatus.textContent = message;
+      ui.submitStatus.classList.toggle('active', Boolean(message));
+    }
+
+    function getFieldValue(name) {
+      if (name === 'consent') return ui.consent.checked ? 'accepted' : '';
+      const field = ui.form.elements[name];
+      if (!field) return '';
+      if (field instanceof RadioNodeList) return field.value ? field.value.trim() : '';
+      return String(field.value || '').trim();
+    }
+
+    function updateProgress() {
+      const percent = Math.round((currentStep / TOTAL_STEPS) * 100);
+      ui.progressText.textContent = t('progress_step', { n: currentStep, total: TOTAL_STEPS });
+      ui.progressPercent.textContent = percent + '%';
+      ui.progressFill.style.width = percent + '%';
+      ui.progressBar.setAttribute('aria-valuenow', String(currentStep));
+      ui.progressBar.setAttribute('aria-valuetext', t('progress_step', { n: currentStep, total: TOTAL_STEPS }));
+    }
+
+    function focusFirstControl(step) {
+      const container = getStep(step);
+      const target = container && container.querySelector('input, textarea, button');
+      if (target) target.focus();
+    }
+
+    function showStep(step) {
+      currentStep = step;
+      ui.steps.forEach(section => {
+        const active = Number(section.dataset.step) === step;
+        section.classList.toggle('active', active);
+        section.setAttribute('aria-hidden', String(!active));
+      });
+      updateProgress();
+      focusFirstControl(step);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setSubmittingState(value) {
+      isSubmitting = value;
+      ui.submitBtn.disabled = value;
+      ui.submitBtn.textContent = value ? t('submit_btn_sending') : t('submit_btn');
+      document.querySelectorAll('[data-next], [data-prev]').forEach(btn => btn.disabled = value);
+    }
+
+    function validateConsent() {
+      if (ui.consent.checked) {
+        showErrorBox(ui.consentError, '');
+        ui.consent.removeAttribute('aria-invalid');
+        return true;
+      }
+      ui.consent.setAttribute('aria-invalid', 'true');
+      showErrorBox(ui.consentError, t('consent_error'));
+      ui.consent.focus();
+      return false;
+    }
+
+    function getQuestionLabel(name) {
+      // Use the visible question number for error messaging (e.g. "1, 2, 3")
+      const fieldset = ui.form.querySelector('[data-qid="' + name + '"]');
+      if (fieldset) {
+        const numEl = fieldset.querySelector('.q-num');
+        if (numEl) return numEl.textContent.replace('.', '').trim();
+      }
+      return name.replace('q', '');
+    }
+
+    function validateStep(step) {
+      const requiredFields = REQUIRED_BY_STEP[step] || [];
+      const missing = requiredFields.filter(name => !getFieldValue(name));
+      const errorBox = getErrorBox(step);
+
+      const stepEl = getStep(step);
+      if (stepEl) {
+        stepEl.querySelectorAll('[aria-invalid="true"]').forEach(el => el.removeAttribute('aria-invalid'));
+      }
+
+      if (!missing.length) {
+        if (errorBox) showErrorBox(errorBox, '');
+        return true;
+      }
+
+      missing.forEach(name => {
+        ui.form.querySelectorAll('[name="' + name + '"]').forEach(field => field.setAttribute('aria-invalid', 'true'));
+      });
+
+      if (errorBox) {
+        const labels = missing.map(getQuestionLabel).join(', ');
+        showErrorBox(errorBox, t('validation_required', { qs: labels }));
+      }
+
+      const firstMissing = ui.form.querySelector('[name="' + missing[0] + '"]');
+      if (firstMissing) firstMissing.focus();
+      return false;
+    }
+
+    function calculateScore(payload) {
+      let total = 0;
+      let answered = 0;
+      SCORED_QUESTIONS.forEach(q => {
+        const raw = parseInt(payload[q], 10);
+        if (!isNaN(raw)) { total += raw; answered += 1; }
+      });
+      const percent = MAX_SCORE > 0 ? total / MAX_SCORE : 0;
+      return { total: total, max: MAX_SCORE, percent: percent, answered: answered };
+    }
+
+    function getScoreBand(percent) {
+      for (let i = 0; i < SCORE_BANDS.length; i += 1) {
+        if (percent >= SCORE_BANDS[i].min) return SCORE_BANDS[i];
+      }
+      return SCORE_BANDS[SCORE_BANDS.length - 1];
+    }
+
+    function buildPayload() {
+      const payload = {
+        museum_name: MUSEUM_NAME,
+        museum_email: MUSEUM_EMAIL,
+        language_used: currentLang,
+        consent: getFieldValue('consent'),
+        submitted_at: new Date().toISOString()
+      };
+      for (let i = 1; i <= 22; i += 1) {
+        payload['q' + i] = getFieldValue('q' + i);
+      }
+      const score = calculateScore(payload);
+      payload.score_total = score.total;
+      payload.score_max = score.max;
+      payload.score_percent = Math.round(score.percent * 100) + '%';
+      payload.score_band = getScoreBand(score.percent).id;
+      return payload;
+    }
+
+    async function sendPayload(payload) {
+      // Modo DEMO: si no se configuró el endpoint, simulamos el envío.
+      if (!APPS_SCRIPT_URL.trim()) {
+        await new Promise(resolve => setTimeout(resolve, 800));
+        return { ok: true, simulated: true };
+      }
+      // Importante: usamos text/plain para evitar el preflight CORS
+      // que Apps Script no maneja bien. El doPost() del servidor
+      // recibe el JSON crudo en e.postData.contents.
+      const response = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'cors',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response;
+    }
+
+    function getScoredAnswerLabel(qKey, rawValue) {
+      // Convierte el value 1/2/3 al texto de la opción correspondiente
+      // (ej. "1" -> "En desacuerdo", "3" -> "De acuerdo")
+      if (!rawValue) return t('no_response');
+      const key = qKey + "_opt" + rawValue;
+      const dict = I18N[currentLang] || I18N.es;
+      return dict[key] || I18N.es[key] || rawValue;
+    }
+
+    function renderSummary(payload) {
+      const score = calculateScore(payload);
+      const percent = score.percent;
+      const percentRounded = Math.round(percent * 100);
+      const band = getScoreBand(percent);
+      const bandLabel = t("band_" + band.id + "_label");
+      const bandMsg = t("band_" + band.id + "_msg");
+
+      // Pintamos el gauge / hero de puntuación
+      const scoreHero = document.getElementById("scoreHero");
+      if (scoreHero) {
+        scoreHero.setAttribute("data-band", band.id);
+        scoreHero.style.setProperty("--current-band", "var(" + band.colorVar + ")");
+        document.getElementById("scoreBandLabel").textContent = bandLabel;
+        document.getElementById("scorePercent").textContent = percentRounded + "%";
+        document.getElementById("scoreFraction").textContent =
+          score.total + " / " + score.max + " " + t("score_points");
+        document.getElementById("scoreBandMsg").textContent = bandMsg;
+        const fill = document.getElementById("scoreBarFill");
+        if (fill) {
+          fill.style.width = "0%";
+          requestAnimationFrame(() => {
+            fill.style.width = percentRounded + "%";
+          });
+        }
+      }
+
+      // Cuadrícula de detalle: una tarjeta por cada q1-q14 con color por respuesta
+      const detailCards = SCORED_QUESTIONS.map(qKey => {
+        const numLabel = getQuestionLabel(qKey);
+        const raw = payload[qKey];
+        const text = getScoredAnswerLabel(qKey, raw);
+        const v = parseInt(raw, 10);
+        let tone = "poor";
+        if (v === 3) tone = "excellent";
+        else if (v === 2) tone = "regular";
+        else if (v === 1) tone = "poor";
+        else tone = "empty";
+        return '<div class="summary-item summary-item--' + tone + '">' +
+          '<small>' + (currentLang === 'es' ? 'Pregunta ' : 'Question ') + numLabel + '</small>' +
+          '<div class="summary-item-value">' + text + '</div>' +
+          '</div>';
+      }).join("");
+      ui.summaryGrid.innerHTML = detailCards;
+
+      // Comentarios libres (q21 / q22) en bloque aparte si existen
+      const commentsBox = document.getElementById("summaryComments");
+      if (commentsBox) {
+        const items = [];
+        const q21 = (payload.q21 || "").trim();
+        const q22 = (payload.q22 || "").trim();
+        if (q21) {
+          items.push('<div class="comment-card"><small>' + t("q21_text") + '</small><p>' +
+            q21.replace(/</g, "&lt;") + '</p></div>');
+        }
+        if (q22) {
+          items.push('<div class="comment-card"><small>' + t("q22_text") + '</small><p>' +
+            q22.replace(/</g, "&lt;") + '</p></div>');
+        }
+        commentsBox.innerHTML = items.join("");
+        commentsBox.style.display = items.length ? "" : "none";
+      }
+    }
+
+    function goToStartScreen() {
+      if (!validateConsent()) return;
+      ui.consentScreen.classList.remove('active');
+      ui.consentScreen.setAttribute('aria-hidden', 'true');
+      beginSurvey();
+    }
+
+    function beginSurvey() {
+      ui.startScreen.classList.remove('active');
+      ui.startScreen.setAttribute('aria-hidden', 'true');
+      ui.thankYouScreen.classList.remove('active');
+      ui.thankYouScreen.setAttribute('aria-hidden', 'true');
+      ui.form.classList.remove('hidden');
+      ui.progressWrap.classList.add('active');
+      showStep(1);
+    }
+
+    function nextStep() {
+      if (isSubmitting) return;
+      if (!validateStep(currentStep)) return;
+      if (currentStep < TOTAL_STEPS) showStep(currentStep + 1);
+    }
+
+    function prevStep() {
+      if (isSubmitting) return;
+      const errorBox = getErrorBox(currentStep);
+      if (errorBox) showErrorBox(errorBox, '');
+      if (currentStep > 1) showStep(currentStep - 1);
+    }
+
+    async function handleSubmit(event) {
+      event.preventDefault();
+      if (isSubmitting) return;
+      if (!validateStep(5)) return;
+
+      const errorBox = getErrorBox(5);
+      if (errorBox) showErrorBox(errorBox, '');
+      showStatus(t('submit_preparing'));
+      setSubmittingState(true);
+
+      const payload = buildPayload();
+      // (Privacidad: no se loggea el payload en la consola del navegador.)
+
+      try {
+        showStatus(t('submit_sending'));
+        await sendPayload(payload);
+        showStatus('');
+        renderSummary(payload);
+        ui.form.classList.add('hidden');
+        ui.progressWrap.classList.remove('active');
+        ui.steps.forEach(section => {
+          section.classList.remove('active');
+          section.setAttribute('aria-hidden', 'true');
+        });
+        ui.thankYouScreen.classList.add('active');
+        ui.thankYouScreen.setAttribute('aria-hidden', 'false');
+        ui.restartBtn.focus();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (error) {
+        showStatus('');
+        if (errorBox) showErrorBox(errorBox, t('submit_error'));
+      } finally {
+        setSubmittingState(false);
+      }
+    }
+
+    function resetSurvey() {
+      ui.form.reset();
+      ui.summaryGrid.innerHTML = '';
+      currentStep = 1;
+      setSubmittingState(false);
+      ui.consent.checked = false;
+      clearAllErrors();
+      ui.form.classList.add('hidden');
+      ui.progressWrap.classList.remove('active');
+      ui.steps.forEach(section => {
+        section.classList.remove('active');
+        section.setAttribute('aria-hidden', 'true');
+      });
+      ui.startScreen.classList.remove('active');
+      ui.startScreen.setAttribute('aria-hidden', 'true');
+      ui.thankYouScreen.classList.remove('active');
+      ui.thankYouScreen.setAttribute('aria-hidden', 'true');
+      ui.consentScreen.classList.add('active');
+      ui.consentScreen.setAttribute('aria-hidden', 'false');
+      ui.continueBtn.focus();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Init
+    ui.consentScreen.setAttribute('aria-hidden', 'false');
+    ui.startScreen.setAttribute('aria-hidden', 'true');
+    ui.thankYouScreen.setAttribute('aria-hidden', 'true');
+    ui.steps.forEach(section => section.setAttribute('aria-hidden', 'true'));
+
+    ui.continueBtn.addEventListener('click', goToStartScreen);
+    ui.startBtn.addEventListener('click', beginSurvey);
+    ui.restartBtn.addEventListener('click', resetSurvey);
+    ui.form.addEventListener('submit', handleSubmit);
+    ui.consent.addEventListener('change', () => {
+      if (ui.consent.checked) {
+        showErrorBox(ui.consentError, '');
+        ui.consent.removeAttribute('aria-invalid');
+      }
+    });
+    document.querySelectorAll('[data-next]').forEach(btn => btn.addEventListener('click', nextStep));
+    document.querySelectorAll('[data-prev]').forEach(btn => btn.addEventListener('click', prevStep));
+
+    ui.langButtons.forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
+
+    // Evita que Enter dentro de un input/radio dispare submit prematuro.
+    // En textareas se permite el salto de línea normalmente.
+    ui.form.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+      }
+    });
+
+    applyTranslations();
+  </script>
+</body>
+</html>
